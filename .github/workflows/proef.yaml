@@ -1,0 +1,23 @@
+name: testfile
+
+on:
+  workflow_dispatch:
+
+jobs:
+  proefme:
+    runs-on: ubuntu-latest
+    env:
+      Greeting: Hello
+      Name: John
+
+    steps:
+      - name: "Say hello to John Doe"
+        run: echo "$Greeting $Name $Last_Name." > resultaat.txt
+        env:
+          Last_Name: Doe
+
+      - name: Upload resultaat.txt
+        uses: actions/upload-artifact@v4
+        with:
+          name: greeting-file
+          path: resultaat.txt
